@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const jetbrainsMono = JetBrains_Mono({
@@ -49,6 +50,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${jetbrainsMono.variable} ${ibmPlexSans.variable}`}>
         {children}
+        <Analytics />
       </body>
     </html>
   );
