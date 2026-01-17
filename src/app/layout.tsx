@@ -15,21 +15,28 @@ const ibmPlexSans = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://pwhs.app'),
   title: "PWHS - We are a team!",
   description: "We make applications for us and everyone! Building apps and tools with passion from Vietnam 🇻🇳",
   keywords: ["PWHS", "app development", "open source", "Vietnam", "Android", "iOS", "Kotlin", "Swift"],
   authors: [{ name: "PWHS Team", url: "https://github.com/pass-with-high-score" }],
+  icons: {
+    icon: '/logo.svg',
+    apple: '/logo.svg',
+  },
   openGraph: {
     title: "PWHS - We are a team!",
     description: "We make applications for us and everyone!",
     url: "https://pwhs.app",
     siteName: "PWHS",
     type: "website",
+    images: ['/logo.svg'],
   },
   twitter: {
     card: "summary_large_image",
     title: "PWHS - We are a team!",
     description: "We make applications for us and everyone!",
+    images: ['/logo.svg'],
   },
 };
 
