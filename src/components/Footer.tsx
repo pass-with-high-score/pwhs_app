@@ -1,24 +1,17 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import GithubIcon from "./icons/GithubIcon";
 import Image from "next/image";
 import styles from "./Footer.module.css";
 
+// Server Component - no "use client" needed
+// Year calculated at build/request time for SSR
 export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
         <footer className={styles.footer}>
             <div className={styles.container}>
-                <motion.div
-                    className={styles.content}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                >
+                <div className={styles.content}>
                     <div className={styles.brand}>
                         <span className={styles.logo}>
                             <Image src="/logo.svg" alt="PWHS Logo" width={32} height={32} />
@@ -45,7 +38,7 @@ export default function Footer() {
                             Email
                         </a>
                     </div>
-                </motion.div>
+                </div>
 
                 <div className={styles.divider} />
 

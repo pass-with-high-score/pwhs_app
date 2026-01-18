@@ -1,9 +1,10 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { LayoutGrid } from "lucide-react";
 import GithubIcon from "./icons/GithubIcon";
 import styles from "./Hero.module.css";
+import { AnimatedDiv, AnimatedH1, AnimatedP, AnimatedSpan } from "./AnimatedWrappers";
+
+// Hero Component - Server Component wrapper with Client animations
+// Static content renders immediately for SEO, animations hydrate progressively
 
 const techStack = [
     { name: "Kotlin", color: "#A97BFF" },
@@ -17,7 +18,8 @@ export default function Hero() {
     return (
         <section className={`${styles.hero} animated-gradient-bg`}>
             <div className={styles.content}>
-                <motion.div
+                {/* Badge with animation wrapper */}
+                <AnimatedDiv
                     className={styles.badge}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -25,28 +27,31 @@ export default function Hero() {
                 >
                     <span className={styles.badgeIcon}>🇻🇳</span>
                     <span>Made in Vietnam</span>
-                </motion.div>
+                </AnimatedDiv>
 
-                <motion.h1
+                {/* H1 - Critical for SEO, includes primary keywords */}
+                <AnimatedH1
                     className={styles.title}
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.1 }}
                 >
-                    We are a <span className="gradient-text">team!</span>
-                </motion.h1>
+                    Open Source <span className="gradient-text">Apps</span> from Vietnam
+                </AnimatedH1>
 
-                <motion.p
+                {/* Subtitle - Secondary keywords and value proposition */}
+                <AnimatedP
                     className={styles.subtitle}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.2 }}
                 >
-                    Building apps & tools for everyone. From mobile applications to developer tools,
-                    we create software that makes a difference.
-                </motion.p>
+                    PWHS builds free, open source mobile apps and developer tools.
+                    Android and iOS applications crafted with Kotlin, Swift, and TypeScript.
+                </AnimatedP>
 
-                <motion.div
+                {/* CTA Buttons */}
+                <AnimatedDiv
                     className={styles.cta}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -65,9 +70,10 @@ export default function Hero() {
                         <GithubIcon size={16} />
                         GitHub
                     </a>
-                </motion.div>
+                </AnimatedDiv>
 
-                <motion.div
+                {/* Tech Stack */}
+                <AnimatedDiv
                     className={styles.techStack}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -76,7 +82,7 @@ export default function Hero() {
                     <span className={styles.techLabel}>Our Stack:</span>
                     <div className={styles.techBadges}>
                         {techStack.map((tech, index) => (
-                            <motion.span
+                            <AnimatedSpan
                                 key={tech.name}
                                 className="tech-badge"
                                 style={{ borderColor: tech.color + "40" }}
@@ -86,13 +92,13 @@ export default function Hero() {
                             >
                                 <span style={{ color: tech.color }}>●</span>
                                 {tech.name}
-                            </motion.span>
+                            </AnimatedSpan>
                         ))}
                     </div>
-                </motion.div>
+                </AnimatedDiv>
             </div>
 
-            {/* Decorative Elements */}
+            {/* Decorative Elements - CSS only, no JS needed */}
             <div className={styles.gridOverlay} />
             <div className={styles.glowOrb1} />
             <div className={styles.glowOrb2} />
