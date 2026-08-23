@@ -2,20 +2,13 @@ import { getTeamMembers } from "@/lib/github";
 import TeamClient from "./TeamClient";
 
 // Team member GitHub usernames
-const TEAM_USERNAMES = ["nqmgaming", "LotusReichhart", "VawnDao"];
+const TEAM_USERNAMES = ["nqmgaming"];
 
 // Additional info not available via GitHub API
 const memberExtras: Record<string, { role: string; linkedin?: string; twitter?: string }> = {
     nqmgaming: {
         role: "Founder & Lead Developer",
         twitter: "https://twitter.com/nqm_gaming",
-    },
-    LotusReichhart: {
-        role: "Developer",
-    },
-    VawnDao: {
-        role: "Developer",
-        linkedin: "https://www.linkedin.com/in/hvdao",
     },
 };
 
