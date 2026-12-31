@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type HTMLMotionProps } from "framer-motion";
+import { motion } from "framer-motion";
 import { ReactNode, CSSProperties } from "react";
 
 // Minimal client components - only handles animations

@@ -1,155 +1,267 @@
 .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 88px;
+  background: var(--bg-primary);
 }
 
-.content {
-    position: relative;
-    z-index: 10;
-    text-align: center;
-    max-width: 800px;
+/* Soft asymmetrical emerald & sage radial glows (Proton-style atmospheric framing, zero blue) */
+@keyframes ambientFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+  }
 }
 
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--border-default);
-    border-radius: 100px;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin-bottom: 24px;
+.glowLeft {
+  position: absolute;
+  top: -80px;
+  left: -180px;
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 68%);
+  pointer-events: none;
+  animation: ambientFloat 12s ease-in-out infinite;
 }
 
-.badgeIcon {
-    font-size: 16px;
+.glowRight {
+  position: absolute;
+  top: 40px;
+  right: -180px;
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.11) 0%, transparent 68%);
+  pointer-events: none;
+  animation: ambientFloat 15s ease-in-out infinite reverse;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+}
+
+.center {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 48px;
 }
 
 .title {
-    font-family: var(--font-mono);
-    font-size: clamp(40px, 8vw, 72px);
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--text-primary);
-    margin-bottom: 24px;
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 5.8vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  color: var(--text-primary);
+  margin-bottom: 18px;
 }
 
 .subtitle {
-    font-size: clamp(16px, 2vw, 20px);
-    color: var(--text-secondary);
-    max-width: 600px;
-    margin: 0 auto 40px;
-    line-height: 1.7;
+  font-size: clamp(16.5px, 1.9vw, 19px);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 580px;
+  margin: 0 auto 30px;
 }
 
-.cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 48px;
+.ctaRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.techStack {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
+/* Staggered App Icon Tile Grid (Proton signature hero visual) */
+.tileStage {
+  max-width: 820px;
+  margin: 0 auto 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
 }
 
-.techLabel {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
+.tileRow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
 }
 
-.techBadges {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+.tileRowOffset {
+  padding: 0 28px;
 }
 
-/* Decorative Elements */
-.gridOverlay {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none;
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: var(--radius-tile);
+  background: #ffffff;
+  border: 1px solid var(--border-default);
+  box-shadow: 0 4px 16px rgba(31, 23, 21, 0.04);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.glowOrb1 {
-    position: absolute;
-    top: 20%;
-    left: 10%;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(0, 255, 136, 0.15) 0%, transparent 70%);
-    border-radius: 50%;
-    filter: blur(60px);
-    pointer-events: none;
-    animation: float 8s ease-in-out infinite;
+.tile:not(.tileGhost):hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 24px rgba(31, 23, 21, 0.08);
 }
 
-.glowOrb2 {
-    position: absolute;
-    bottom: 10%;
-    right: 10%;
-    width: 350px;
-    height: 350px;
-    background: radial-gradient(circle, rgba(183, 148, 246, 0.15) 0%, transparent 70%);
-    border-radius: 50%;
-    filter: blur(60px);
-    pointer-events: none;
-    animation: float 10s ease-in-out infinite reverse;
+.tileGhost {
+  background: rgba(248, 246, 244, 0.6);
+  border-color: rgba(235, 230, 225, 0.6);
+  box-shadow: none;
+  min-height: 94px;
 }
 
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translate(0, 0);
-    }
-
-    50% {
-        transform: translate(30px, -30px);
-    }
+.tileImg {
+  border-radius: 11px;
+  object-fit: cover;
 }
 
-@media (max-width: 640px) {
-    .hero {
-        padding: 100px 16px 60px;
-    }
-
-    .cta {
-        flex-direction: column;
-    }
-
-    .cta a {
-        width: 100%;
-        justify-content: center;
-    }
+.tileVector {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--bg-tint-warm);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@media (prefers-reduced-motion: reduce) {
+.tileLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
 
-    .glowOrb1,
-    .glowOrb2 {
-        animation: none;
-    }
+/* 3-Column Horizontal Trust Strip (Proton pattern) */
+.trustStrip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-default);
+  text-align: center;
+}
+
+.trustCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.statHeadline {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.storeBadges {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.circleBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.starsRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent);
+  margin-left: 4px;
+}
+
+.sponsorPills {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sponsorPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--border-default);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.sponsorPill:hover {
+  border-color: var(--border-strong);
+}
+
+.trustSub {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.trustSub strong {
+  color: var(--text-primary);
+}
+
+@media (max-width: 820px) {
+  .hero {
+    padding: 36px 0 64px;
+  }
+
+  .tileRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tileGhost {
+    display: none;
+  }
+
+  .tileRowOffset {
+    padding: 0;
+  }
+
+  .tileStage {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .trustStrip {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tileRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

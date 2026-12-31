@@ -1,8 +1,10 @@
-import { getOrgStats } from "@/lib/github";
 import StatsClient from "./StatsClient";
+import type { EcosystemMetrics } from "@/lib/github";
 
-export default async function Stats() {
-    const stats = await getOrgStats();
+interface StatsProps {
+  metrics: EcosystemMetrics;
+}
 
-    return <StatsClient stats={stats} />;
+export default function Stats({ metrics }: StatsProps) {
+  return <StatsClient metrics={metrics} />;
 }

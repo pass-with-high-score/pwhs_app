@@ -1,27 +1,31 @@
+import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
 import Projects from "@/components/Projects";
+import Philosophy from "@/components/Philosophy";
+import Sponsors from "@/components/Sponsors";
 import Team from "@/components/Team";
 import FAQ, { faqJsonLd } from "@/components/FAQ";
 import Footer from "@/components/Footer";
-import Script from "next/script";
+import { getEcosystemMetrics } from "@/lib/github";
 
-export default function Home() {
+export default async function Home() {
+  const metrics = await getEcosystemMetrics();
+
   return (
     <>
-      {/* FAQ Schema for Rich Results */}
       <Script
         id="faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <Navbar />
+      <Navbar githubStars={metrics.githubStars} />
       <main>
-        <Hero />
-        <Stats />
-        <Projects />
+        <Hero metrics={metrics} />
+        <Projects metrics={metrics} />
+        <Philosophy metrics={metrics} />
+        <Sponsors />
         <Team />
         <FAQ />
       </main>

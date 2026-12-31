@@ -1,176 +1,275 @@
-.projects {
-    padding: 80px 24px;
-    background: var(--bg-primary);
+.wrapper {
+  background: var(--bg-primary);
 }
 
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
+.band {
+  padding: 88px 0;
 }
 
-.header {
-    text-align: center;
-    margin-bottom: 48px;
+.bandGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
 }
 
-.title {
-    font-family: var(--font-mono);
-    font-size: clamp(28px, 5vw, 40px);
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 12px;
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
-.subtitle {
-    font-size: 16px;
-    color: var(--text-secondary);
+.bandHeading {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text-primary);
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+.bandAccent {
+  color: var(--text-muted);
 }
 
-.card {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    cursor: pointer;
-    transition: transform var(--transition-fast), box-shadow var(--transition-normal), border-color var(--transition-normal);
+.productBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.card:hover {
-    transform: translateY(-4px);
+.secondaryBlock {
+  padding-top: 28px;
+  border-top: 1px solid var(--border-default);
 }
 
-.featured {
-    grid-column: span 1;
-    grid-row: span 1;
-    background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(59, 130, 246, 0.05));
+.productHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.cardHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
+.productIcon {
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
-.projectIcon {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-elevated);
-    border-radius: 10px;
-    color: var(--accent-neon);
+.vectorBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-tint-warm);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.projectName {
-    font-family: var(--font-mono);
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 8px;
+.productTitle {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.25;
 }
 
-.projectDesc {
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    flex-grow: 1;
-    margin-bottom: 16px;
+.productMetrics {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
 }
 
-.cardFooter {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: auto;
+.productDesc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.65;
 }
 
-.stats {
-    display: flex;
-    gap: 16px;
+.productActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 4px;
 }
 
-.stat {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--text-muted);
+.subLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
 }
 
-.stat svg {
-    color: var(--accent-neon);
+.subLink:hover {
+  color: var(--text-primary);
 }
 
-.arrow {
-    font-family: var(--font-mono);
-    font-size: 18px;
-    color: var(--text-muted);
-    transition: transform var(--transition-fast), color var(--transition-fast);
+.moreRepos {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.card:hover .arrow {
-    transform: translateX(4px);
-    color: var(--accent-neon);
+.moreReposText {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
 }
 
-/* View More Card */
-.viewMore {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-surface);
-    border-style: dashed;
+.moreReposText strong {
+  color: var(--text-primary);
 }
 
-.viewMoreContent {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    text-align: center;
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 14px;
+/* Proton-style Large Rounded Tinted Visual Stage + Carousel Controls */
+.stageWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
 }
 
-.viewMoreContent svg {
-    opacity: 0.5;
-    transition: opacity var(--transition-fast);
+.stage {
+  width: 100%;
+  border-radius: var(--radius-stage);
+  padding: 36px 32px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 23, 21, 0.05);
 }
 
-.viewMore:hover .viewMoreContent svg {
-    opacity: 1;
-    color: var(--accent-neon);
+.tintWarm {
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
 }
 
-@media (max-width: 900px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.tintSage {
+  background: linear-gradient(180deg, #f2f7f4 0%, #e1efe7 100%);
 }
 
-@media (max-width: 600px) {
-    .projects {
-        padding: 60px 16px;
-    }
+.tintAmber {
+  background: linear-gradient(180deg, #f5f9f2 0%, #e4f0dc 100%);
+}
 
-    .grid {
-        grid-template-columns: 1fr;
-    }
+.stageCaptionWrap {
+  text-align: center;
+  max-width: 380px;
+}
 
-    .featured {
-        grid-column: span 1;
-    }
+.stageEyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
 
-    .card {
-        padding: 20px;
-    }
+.stageCaption {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.phoneBezel {
+  width: 248px;
+  padding: 8px 8px 0;
+  border-radius: 28px 28px 0 0;
+  background: #1f1715;
+  box-shadow: 0 20px 44px rgba(31, 23, 21, 0.16);
+}
+
+.phoneViewport {
+  border-radius: 21px 21px 0 0;
+  overflow: hidden;
+  background: #ffffff;
+  aspect-ratio: 9 / 16.5;
+  display: flex;
+}
+
+.phoneImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Carousel Controls (Proton circular arrows + pill dot indicator) */
+.carouselControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.circleCtrl {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.circleCtrl:hover {
+  background: var(--bg-subtle);
+  border-color: var(--text-primary);
+}
+
+.dotPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  border: none;
+  cursor: pointer;
+  transition: width var(--transition-fast), background var(--transition-fast);
+}
+
+.dotActive {
+  width: 22px;
+  background: var(--accent);
+}
+
+@media (max-width: 920px) {
+  .band {
+    padding: 60px 0;
+  }
+
+  .bandGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .bandReversed .stageWrap {
+    order: 2;
+  }
 }

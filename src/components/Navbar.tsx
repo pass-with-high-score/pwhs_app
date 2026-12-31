@@ -1,40 +1,74 @@
-import { ExternalLink } from "lucide-react";
 import Image from "next/image";
+import GithubIcon from "./icons/GithubIcon";
+import { formatCompactNumber } from "@/lib/github";
 import styles from "./Navbar.module.css";
 
-// Server Component - renders static HTML immediately for crawlers
-// Navigation links are static, no client-side hydration needed
+interface NavbarProps {
+  githubStars: number;
+}
 
-const navItems = [
-    { label: "Projects", href: "#projects", external: false },
-    { label: "GitHub", href: "https://github.com/pass-with-high-score", external: true },
-    { label: "Contact", href: "mailto:weareateam@pwhs.app", external: true },
-];
+export default function Navbar({ githubStars }: NavbarProps) {
+  return (
+    <header className={styles.header}>
+      <nav className={`container ${styles.inner}`} aria-label="Primary">
+        <div className={styles.left}>
+          <a href="#" className={styles.brand}>
+            <Image
+              src="/logo.svg"
+              alt="PWHS Logo"
+              width={26}
+              height={26}
+              priority
+              className={styles.logoImg}
+            />
+            <span className={styles.brandName}>PWHS</span>
+          </a>
 
-export default function Navbar() {
-    return (
-        <nav className={`${styles.navbar} glass-card`}>
-            <div className={styles.container}>
-                <a href="/" className={styles.logo}>
-                    <Image src="/logo.svg" alt="PWHS Logo" width={40} height={40} priority />
-                    <span className={styles.logoText}>PWHS</span>
-                </a>
+          <ul className={styles.navLinks}>
+            <li>
+              <a href="#products" className={styles.navLink}>
+                Products
+              </a>
+            </li>
+            <li>
+              <a href="#sponsors" className={styles.navLink}>
+                Sponsors
+              </a>
+            </li>
+            <li>
+              <a href="#principles" className={styles.navLink}>
+                Privacy
+              </a>
+            </li>
+            <li className={styles.sep} aria-hidden="true" />
+            <li>
+              <a href="#about" className={styles.navLink}>
+                About
+              </a>
+            </li>
+            <li>
+              <a href="#faq" className={styles.navLink}>
+                FAQ
+              </a>
+            </li>
+          </ul>
+        </div>
 
-                <ul className={styles.navLinks}>
-                    {navItems.map((item) => (
-                        <li key={item.label}>
-                            <a
-                                href={item.href}
-                                className={styles.navLink}
-                                {...(item.external && { target: "_blank", rel: "noopener noreferrer" })}
-                            >
-                                {item.label}
-                                {item.external && <ExternalLink className={styles.externalIcon} size={12} />}
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-        </nav>
-    );
+        <div className={styles.right}>
+          <a
+            href="https://github.com/pass-with-high-score"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.textAction}
+          >
+            <GithubIcon size={15} />
+            <span>GitHub ({formatCompactNumber(githubStars)} ★)</span>
+          </a>
+          <a href="#products" className={styles.pillCta}>
+            Explore Apps
+          </a>
+        </div>
+      </nav>
+    </header>
+  );
 }
