@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | PWHS",
   },
   description:
-    "PWHS (Pass With High Score / NQM Innovation Lab) builds 100% ad-free, open-source Android apps including Universal Installer, BlockAds / ZephyrNG, ANeko, and Crystal Scan. Backed by Sentry & Cloudflare.",
+    "PWHS (Pass With High Score / NQM Innovation Lab) builds 100% ad-free, open-source Android apps including Universal Installer, BlockAds / ZephyrNG, Bento Files, ANeko, and Crystal Scan. Backed by Sentry & Cloudflare.",
   keywords: [
     "PWHS",
     "Pass With High Score",
@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     "Universal Installer",
     "BlockAds",
     "ZephyrNG",
+    "Bento Files",
     "ANeko Reborn",
     "Crystal Scan",
     "open source Android apps",

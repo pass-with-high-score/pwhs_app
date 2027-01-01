@@ -10,7 +10,7 @@ const faqData = [
   {
     question: "Where can I download PWHS apps?",
     answer:
-      "Our flagship apps — Universal Installer, BlockAds / ZephyrNG, ANeko Reborn, and Crystal Scan — are distributed on Google Play, GitHub Releases, IzzyOnDroid, and F-Droid.",
+      "Our flagship apps — Universal Installer, BlockAds / ZephyrNG, Bento Files, ANeko Reborn, and Crystal Scan — are distributed on Google Play, GitHub Releases, IzzyOnDroid, and F-Droid.",
   },
   {
     question: "Are PWHS apps really ad-free and privacy-first?",

@@ -199,6 +199,43 @@ export const FLAGSHIP_PRODUCTS: FlagshipProduct[] = [
       playStore: "https://play.google.com/store/apps/details?id=app.pwhs.crystalscan",
     },
   },
+  {
+    id: "bento-files",
+    name: "Bento Files",
+    tagline: "Rust-Powered ZIP, 7z & RAR Extractor + File Manager",
+    description:
+      "Fast, in-place archive extractor and modern file manager powered by a native Rust engine. Unpack huge ZIP, 7z, and RAR archives without running out of storage, personalize with 20+ icon packs, and browse cleanly with zero ads.",
+    category: "File Manager • New Release",
+    iconUrl:
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZrX_Oe1VilbahRmlXf5Q6Qur6y6vzsqKP80JZttH1UTm9aLw1r01zqjCNDwY_Pz5cgPYhBa-6-6X2DwQT34xpTGPlHK2PK",
+    screenshotUrl:
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZznMvH0q3xM5LvzeXEndeyvQeKuasuBOC8fVWC7I4mOgO7UQ9rfAoPF9igwoCL0G8MpB1U3LL5nroHskvaRa6M6fav5sfY",
+    screenshots: [
+      {
+        url: "https://play-lh.googleusercontent.com/pcsb/AEecphZznMvH0q3xM5LvzeXEndeyvQeKuasuBOC8fVWC7I4mOgO7UQ9rfAoPF9igwoCL0G8MpB1U3LL5nroHskvaRa6M6fav5sfY",
+        caption: "In-place ZIP, 7z & RAR extraction powered by Rust",
+      },
+      {
+        url: "https://play-lh.googleusercontent.com/pcsb/AEecphbxUmc3-_xXWNJWcis-XepO4jSfVw7Mhv1v7Ayjx69YKR9l67lg7Irog_jQJ-oGomFn2IjrbK4f7SYliWTRNeCE3ABOBMc",
+        caption: "Clean, fast file manager with zero ads or clutter",
+      },
+      {
+        url: "https://play-lh.googleusercontent.com/pcsb/AEecphZfiP5Gf1EGx-9zsiQv-yGp4zoWOJvfXIpIi-vLSRCSOeK9YW8yhgZ0Fsp7EPoUmOUe-GUdYJPWw0sPNK2epIY73gWUhwI",
+        caption: "Customizable icon packs & large archive workflows",
+      },
+    ],
+    accentColor: "#059669",
+    highlights: ["Rust Engine", "In-Place Unpack", "ZIP · 7z · RAR", "Zero Ads"],
+    platforms: ["Android"],
+    metrics: {
+      downloadsLabel: "New on Google Play",
+      baselineDownloads: 7,
+    },
+    links: {
+      website: "https://bentofiles.pwhs.app",
+      playStore: "https://play.google.com/store/apps/details?id=app.pwhs.bentofiles",
+    },
+  },
 ];
 
 export const ECOSYSTEM_TOOLS: EcosystemTool[] = [
@@ -246,11 +283,11 @@ export const VERIFIED_BASELINE = {
   publicRepos: 63,
   githubAppDownloads: 429958,
   githubSkinDownloads: 304463,
-  playStoreInstalls: 199332,
+  playStoreInstalls: 201275,
   izzyOnDroidYearly: 280857,
-  totalDownloads: 1214610,
+  totalDownloads: 1216553,
   monthlyActiveUsers: 100000,
   crashFreeRate: "99.4%",
   avgPlayRating: "4.8",
-  totalPlayReviews: 1087,
+  totalPlayReviews: 1110,
 };

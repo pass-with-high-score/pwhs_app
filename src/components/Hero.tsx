@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Star, Tv, Watch } from "lucide-react";
+import { Star, Tv } from "lucide-react";
 import {
   CloudflareIcon,
   FDroidIcon,
@@ -62,35 +62,49 @@ export default function Hero({ metrics }: HeroProps) {
         <div className={styles.tileStage} aria-label="PWHS App Ecosystem">
           <div className={styles.tileRow}>
             <div className={`${styles.tile} ${styles.tileGhost}`} aria-hidden="true" />
-            {FLAGSHIP_PRODUCTS.map((app) => (
-              <a
-                key={app.id}
-                href={`#band-${app.id}`}
-                className={styles.tile}
-              >
-                <Image
-                  src={app.iconUrl}
-                  alt={app.name}
-                  width={44}
-                  height={44}
-                  className={styles.tileImg}
-                />
-                <span className={styles.tileLabel}>
-                  {app.id === "universal-installer"
-                    ? "Installer"
-                    : app.id === "blockads"
-                      ? "BlockAds"
-                      : app.id === "aneko"
-                        ? "ANeko"
-                        : "Crystal Scan"}
-                </span>
-              </a>
-            ))}
+            {["universal-installer", "blockads", "bento-files", "aneko"].map((id) => {
+              const app = FLAGSHIP_PRODUCTS.find((p) => p.id === id)!;
+              const label =
+                id === "universal-installer"
+                  ? "Installer"
+                  : id === "blockads"
+                    ? "BlockAds"
+                    : id === "bento-files"
+                      ? "Bento Files"
+                      : "ANeko";
+              return (
+                <a key={app.id} href={`#band-${app.id}`} className={styles.tile}>
+                  <Image
+                    src={app.iconUrl}
+                    alt={app.name}
+                    width={44}
+                    height={44}
+                    className={styles.tileImg}
+                  />
+                  <span className={styles.tileLabel}>{label}</span>
+                </a>
+              );
+            })}
             <div className={`${styles.tile} ${styles.tileGhost}`} aria-hidden="true" />
           </div>
 
           <div className={`${styles.tileRow} ${styles.tileRowOffset}`}>
             <div className={`${styles.tile} ${styles.tileGhost}`} aria-hidden="true" />
+            {(() => {
+              const crystal = FLAGSHIP_PRODUCTS.find((p) => p.id === "crystal-scan")!;
+              return (
+                <a href={`#band-${crystal.id}`} className={styles.tile}>
+                  <Image
+                    src={crystal.iconUrl}
+                    alt={crystal.name}
+                    width={44}
+                    height={44}
+                    className={styles.tileImg}
+                  />
+                  <span className={styles.tileLabel}>Crystal Scan</span>
+                </a>
+              );
+            })()}
             <a
               href="https://github.com/pass-with-high-score/universal-antisplit"
               target="_blank"
@@ -121,12 +135,6 @@ export default function Hero({ metrics }: HeroProps) {
                 <Tv size={22} />
               </div>
               <span className={styles.tileLabel}>Android TV</span>
-            </a>
-            <a href="#band-universal-installer" className={styles.tile}>
-              <div className={styles.tileVector}>
-                <Watch size={22} />
-              </div>
-              <span className={styles.tileLabel}>Wear OS</span>
             </a>
             <div className={`${styles.tile} ${styles.tileGhost}`} aria-hidden="true" />
           </div>

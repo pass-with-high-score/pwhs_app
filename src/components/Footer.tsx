@@ -28,9 +28,11 @@ export default function Footer() {
                     ? "Installer"
                     : app.id === "blockads"
                       ? "BlockAds"
-                      : app.id === "aneko"
-                        ? "ANeko"
-                        : "Crystal"}
+                      : app.id === "bento-files"
+                        ? "Bento Files"
+                        : app.id === "aneko"
+                          ? "ANeko"
+                          : "Crystal"}
                 </span>
               </a>
             ))}
@@ -133,6 +135,15 @@ export default function Footer() {
                   rel="noopener noreferrer"
                 >
                   BlockAds / ZephyrNG
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://bentofiles.pwhs.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Bento Files
                 </a>
               </li>
               <li>

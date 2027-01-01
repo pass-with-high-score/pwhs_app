@@ -206,6 +206,7 @@ export default function ProjectsClient({
 }: ProjectsClientProps) {
   const installer = flagship.find((p) => p.id === "universal-installer")!;
   const blockads = flagship.find((p) => p.id === "blockads")!;
+  const bento = flagship.find((p) => p.id === "bento-files")!;
   const aneko = flagship.find((p) => p.id === "aneko")!;
   const crystal = flagship.find((p) => p.id === "crystal-scan")!;
   const antisplit = tools.find((t) => t.repoName === "universal-antisplit");
@@ -296,9 +297,39 @@ export default function ProjectsClient({
         </div>
       </section>
 
-      {/* Band 3: Text Left / Visual Right */}
+      {/* Band 3: Text Left / Visual Right — Bento Files */}
       <section className={styles.band}>
         <div className={`container ${styles.bandGrid}`}>
+          <motion.div
+            className={styles.textCol}
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h2 className={styles.bandHeading}>
+              Unpack huge archives.{" "}
+              <span className={styles.bandAccent}>Powered by Rust.</span>
+            </h2>
+
+            <ProductBlock product={bento} />
+          </motion.div>
+
+          <ScreenshotCarousel
+            product={bento}
+            tintClass={styles.tintWarm}
+          />
+        </div>
+      </section>
+
+      {/* Band 4: Visual Left / Text Right — ANeko Reborn */}
+      <section className={styles.band}>
+        <div className={`container ${styles.bandGrid} ${styles.bandReversed}`}>
+          <ScreenshotCarousel
+            product={aneko}
+            tintClass={styles.tintAmber}
+          />
+
           <motion.div
             className={styles.textCol}
             initial={{ opacity: 0, y: 22 }}
@@ -330,11 +361,6 @@ export default function ProjectsClient({
               </a>
             </div>
           </motion.div>
-
-          <ScreenshotCarousel
-            product={aneko}
-            tintClass={styles.tintAmber}
-          />
         </div>
       </section>
     </div>
